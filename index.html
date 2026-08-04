@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دعوة زفاف رحيم & حبيبة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="audio-btn" onclick="toggleAudio()" id="audio-toggle">🎵</button>
+
+    <div class="hero-gate" id="heroGate">
+        <div class="hero-card">
+            <div class="hero-border">
+                <h1 class="hero-title">رحيم & حبيبة</h1>
+                <div class="gold-divider">✨ ✨ ✨</div>
+                <p class="hero-date">6 أغسطس 2026</p>
+                <p class="hero-subtext">يسرنا دعوتكم لمشاركتنا أحدث أجمل أيام حياتنا</p>
+                <button class="open-btn" onclick="openInvitation()">فتح الدعوة ✉️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-container">
+        
+        <div class="envelope-section">
+            <div class="save-date-tag">SAVE THE DATE</div>
+            <div class="envelope">
+                <div class="photo-card" id="photoCard">
+                    <div class="photo-wrapper">
+                        <img src="couple.jpg" alt="رحيم وحبيبة">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-names">
+            <span>رحيم</span>
+            <span class="ampersand">&</span>
+            <span>حبيبة</span>
+        </div>
+
+        <div class="card-box luxury-card">
+            <div class="gold-corner top-left"></div>
+            <div class="gold-corner top-right"></div>
+            <h3>معلومات الحفل</h3>
+            <p class="bismillah">﷽</p>
+            <p>« وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا »</p>
+            <div class="couple-details">
+                <div class="person">
+                    <span class="name-title">رحيم</span>
+                    <span class="sub-label">العريس</span>
+                </div>
+                <div class="heart-icon">💍</div>
+                <div class="person">
+                    <span class="name-title">حبيبة</span>
+                    <span class="sub-label">العروس</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-box calendar-card">
+            <h3>أغسطس 2026</h3>
+            <div class="calendar-grid">
+                <div class="cal-header">ح</div>
+                <div class="cal-header">ن</div>
+                <div class="cal-header">ث</div>
+                <div class="cal-header">ر</div>
+                <div class="cal-header">خ</div>
+                <div class="cal-header">ج</div>
+                <div class="cal-header">س</div>
+
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day">1</div>
+
+                <div class="cal-day">2</div>
+                <div class="cal-day">3</div>
+                <div class="cal-day">4</div>
+                <div class="cal-day">5</div>
+                <div class="cal-day active-wedding">6<span class="wedding-heart">❤️</span></div>
+                <div class="cal-day">7</div>
+                <div class="cal-day">8</div>
+
+                <div class="cal-day">9</div>
+                <div class="cal-day">10</div>
+                <div class="cal-day">11</div>
+                <div class="cal-day">12</div>
+                <div class="cal-day">13</div>
+                <div class="cal-day">14</div>
+                <div class="cal-day">15</div>
+
+                <div class="cal-day">16</div>
+                <div class="cal-day">17</div>
+                <div class="cal-day">18</div>
+                <div class="cal-day">19</div>
+                <div class="cal-day">20</div>
+                <div class="cal-day">21</div>
+                <div class="cal-day">22</div>
+
+                <div class="cal-day">23</div>
+                <div class="cal-day">24</div>
+                <div class="cal-day">25</div>
+                <div class="cal-day">26</div>
+                <div class="cal-day">27</div>
+                <div class="cal-day">28</div>
+                <div class="cal-day">29</div>
+
+                <div class="cal-day">30</div>
+                <div class="cal-day">31</div>
+            </div>
+            
+            <div class="countdown">
+                <div class="count-item"><span class="count-num" id="days">00</span><span class="count-lbl">يوم</span></div>
+                <div class="count-item"><span class="count-num" id="hours">00</span><span class="count-lbl">ساعة</span></div>
+                <div class="count-item"><span class="count-num" id="minutes">00</span><span class="count-lbl">دقيقة</span></div>
+                <div class="count-item"><span class="count-num" id="seconds">00</span><span class="count-lbl">ثانية</span></div>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <h3>مكان الحفل والموقع</h3>
+            <p class="location-name">🏛️ قاعة الديوانية</p>
+            <p class="location-time">الخميس، 06 أغسطس 2026 - الساعة 08:00 مساءً</p>
+            <a href="https://maps.app.goo.gl/cS8EguPT9XEuza9f9?g_st=ic" target="_blank" class="map-btn">📍 خرائط جوجل (Google Maps)</a>
+        </div>
+
+        <div class="guestbook">
+            <h3>💌 سجل التهاني</h3>
+            <input type="text" id="guestName" placeholder="اسمك الكريم">
+            <textarea id="guestMessage" rows="3" placeholder="اكتب مباركتك للعروسين..."></textarea>
+            <button onclick="addWish()">إرسال التهنئة</button>
+            <div class="wishes-list" id="wishesList"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
