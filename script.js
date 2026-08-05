@@ -1,7 +1,23 @@
+// 1. تهيئة الفايربيس بقاعدة البيانات الموحدة
+const firebaseConfig = {
+    databaseURL: "https://wedding-apps-cc913-default-rtdb.firebaseio.com/"
+};
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+// 2. تحديد مسار مشروع رحيم وحبيبة
+const wishesRef = database.ref('wishes/rahim_habiba');
+
 const audio = document.getElementById('bg-music');
 let isPlaying = false;
 
-document.addEventListener('DOMContentLoaded', loadWishes);
+document.addEventListener('DOMContentLoaded', () => {
+    // 3. الاستماع واسترجاع التهاني لحظياً من الفايربيس
+    wishesRef.on('child_added', (snapshot) => {
+        const wish = snapshot.val();
+        renderWish(wish, true);
+    });
+});
 
 function openInvitation() {
     document.getElementById('heroGate').classList.add('open');
@@ -40,6 +56,7 @@ setInterval(() => {
     }
 }, 1000);
 
+// 4. رفع التهنئة على قاعدة البيانات أونلاين
 function addWish() {
     const nameInput = document.getElementById('guestName');
     const msgInput = document.getElementById('guestMessage');
@@ -47,16 +64,20 @@ function addWish() {
     const msg = msgInput.value.trim();
     
     if (name && msg) {
-        const wish = { name, msg };
-        saveWishToStorage(wish);
-        renderWish(wish, true);
+        const newWish = {
+            name: name,
+            msg: msg,
+            timestamp: Date.now()
+        };
+        
+        wishesRef.push(newWish);
 
         nameInput.value = '';
         msgInput.value = '';
     }
 }
 
-function renderWish(wish, prepend = false) {
+function renderWish(wish, prepend = true) {
     const wishesList = document.getElementById('wishesList');
     const item = document.createElement('div');
     item.className = 'wish-item';
@@ -67,15 +88,4 @@ function renderWish(wish, prepend = false) {
     } else {
         wishesList.appendChild(item);
     }
-}
-
-function saveWishToStorage(wish) {
-    let wishes = JSON.parse(localStorage.getItem('wedding_wishes')) || [];
-    wishes.unshift(wish);
-    localStorage.setItem('wedding_wishes', JSON.stringify(wishes));
-}
-
-function loadWishes() {
-    let wishes = JSON.parse(localStorage.getItem('wedding_wishes')) || [];
-    wishes.forEach(wish => renderWish(wish));
 }
